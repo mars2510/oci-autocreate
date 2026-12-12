@@ -53,7 +53,7 @@ jobs:
             --query "data[0].id" --raw-output)
           [ -n "$IMAGE_ID" ] || { echo "Image tidak ditemukan"; exit 1; }
 
-          for i in $(seq 1 150); do
+          for i in $(seq 1 100); do
             EXIST=$(oci compute instance list --compartment-id "$TENANCY" \
               --display-name server-pikio-ampere \
               --query "data[?\"lifecycle-state\"!='TERMINATED'] | length(@)" --raw-output)
